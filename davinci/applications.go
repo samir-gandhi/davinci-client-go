@@ -77,6 +77,23 @@ func (c *APIClient) CreateApplicationWithResponse(companyId string, appName stri
 	return &r.App, res, nil
 }
 
+// oauthForApplicationUpdate returns an OAuth copy with derived response hashes removed,
+// without changing the caller's response object or other configuration.
+
+func oauthForApplicationUpdate(oauth *Oauth) *Oauth {
+	if oauth == nil {
+		return nil
+	}
+
+	result := *oauth
+	if oauth.Values != nil {
+		values := *oauth.Values
+		values.ClientSecretHash = nil
+		result.Values = &values
+	}
+	return &result
+}
+
 // UpdateApplication - Update all fields of an application besides Policies. Policies should be updated via UpdatePolicy
 func (c *APIClient) UpdateApplication(companyId string, payload *AppUpdate) (*App, error) {
 	r, _, err := c.UpdateApplicationWithResponse(companyId, payload)
@@ -91,6 +108,7 @@ func (c *APIClient) UpdateApplicationWithResponse(companyId string, payload *App
 	appId := payload.AppID
 	payloadFormatted := *payload
 	payloadFormatted.AppID = nil
+	payloadFormatted.Oauth = oauthForApplicationUpdate(payload.Oauth)
 
 	reqBody, err := json.Marshal(payloadFormatted)
 	if err != nil {

@@ -4,8 +4,10 @@ type Apps struct {
 	Apps []App `json:"apps,omitempty"`
 }
 type APIKeys struct {
-	Prod *string `json:"prod,omitempty"`
-	Test *string `json:"test,omitempty"`
+	Prod     *string `json:"prod,omitempty"`
+	Test     *string `json:"test,omitempty"`
+	ProdHash *string `json:"prodHash,omitempty"`
+	TestHash *string `json:"testHash,omitempty"`
 }
 type Metadata struct {
 	RpName *string `json:"rpName,omitempty"`
@@ -74,6 +76,7 @@ type Oauth struct {
 type OauthValues struct {
 	Enabled                    bool     `json:"enabled"`
 	ClientSecret               *string  `json:"clientSecret,omitempty"`
+	ClientSecretHash           *string  `json:"clientSecretHash,omitempty"`
 	RedirectUris               []string `json:"redirectUris,omitempty"`
 	LogoutUris                 []string `json:"logoutUris,omitempty"`
 	AllowedScopes              []string `json:"allowedScopes,omitempty"`
@@ -104,7 +107,7 @@ type PolicyFlow struct {
 }
 
 type PolicyTrigger struct {
-	Type          *string              `json:"type,omitempty"`
+	Type          *string               `json:"type,omitempty"`
 	Configuration *TriggerConfiguration `json:"configuration,omitempty"`
 }
 
